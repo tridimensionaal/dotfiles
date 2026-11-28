@@ -47,6 +47,8 @@ Sway starts:
 - `nm-applet --indicator`
 - `polkit-gnome-authentication-agent-1`
 
+On startup and reload, Sway sets Firefox as the default handler for web links and HTML files.
+
 The optional `~/.config/systemd/user/codex-app-server.service` is retained for
 manual rollback of the Codex startup workaround. Sway does not start it, and it
 is not enabled at login. To start it manually, run
