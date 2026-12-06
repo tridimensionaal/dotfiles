@@ -7,7 +7,7 @@ The Sway config lives under `~/.config/sway`.
 - `config` is the entrypoint and includes ordered files from `config.d/`
 - `00-vars.conf` defines the modifier, direction keys, terminal, browser, and launcher
 - `10-input.conf` sets the keyboard layout to `latam`
-- `20-output.conf` sets the wallpaper and the CCS MGMG2441P's 1080p/200 Hz mode
+- `20-output.conf` sets the wallpaper, the CCS MGMG2441P's 1080p/200 Hz mode, and the monitor rotation shortcut's target
 - `30-appearance.conf` sets gaps, borders, focus behavior, and colors
 - `40-bindings.conf` defines launch, focus, workspace, layout, and hardware keybindings
 - `50-rules.conf` defines workspace assignment and floating utility windows
@@ -27,6 +27,7 @@ The Sway config lives under `~/.config/sway`.
 - `Mod+Shift+h/j/k/l`: move windows
 - `Mod+Ctrl+h/l`: move the focused workspace to the output on the left/right
 - `Mod+Shift+m`: swap the logical left/right positions of two active outputs
+- `Mod+Shift+r`: toggle the monitor set in `$portrait_output` between landscape and 270° portrait
 - `Mod+1..0`: switch workspaces
 - `Mod+Shift+1..0`: move window to workspace
 - `Mod+r`: resize mode
@@ -37,6 +38,10 @@ The Sway config lives under `~/.config/sway`.
 Screenshots use `grim`, `slurp`, and `swappy`, with `wl-clipboard` for copying and `otf-font-awesome` for toolbar icons. Both Arch installation profiles include these dependencies. In Swappy, use `Ctrl+s` to save or `Ctrl+c` to copy.
 
 The audio bindings use PipeWire's native `wpctl` interface. Volume increases are capped at 100%.
+
+The rotation shortcut follows the Samsung LF24T450F by its make, model, and serial
+number when you swap sides or change ports. If you replace it, update
+`$portrait_output` in `20-output.conf` using the values from `swaymsg -t get_outputs`.
 
 ## Startup
 
