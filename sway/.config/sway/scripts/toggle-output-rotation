@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+display=${1:?Specify a Sway output name or monitor identifier.}
+
+if ! output_command=$(swaymsg -r -t get_outputs | jq -er --arg display "$display" '
+  map(select(.active)) as $outputs
+  | first($outputs[] | select(.name == $display or ([.make, .model, .serial] | join(" ")) == $display)) as $target
+  | if $target.transform == "normal" then "270" else "normal" end as $transform
+  | "output \($target.name | @json) transform \($transform)" as $rotate
+  | ($outputs - [$target] | first) as $other
+  | $target.rect as $rect
+  | if ($outputs | length) == 2
+       and $other.rect.x == ($rect.x + $rect.width)
+       and ($transform == "270" or ($target.transform | test("(90|270)$")))
+    then
+      # Set both positions to keep the output edges touching after rotation.
+      "\($rotate) position \($rect.x) \($rect.y); output \($other.name | @json) position \($rect.x + $rect.height) \($other.rect.y)"
+    else $rotate
+    end
+'); then
+  printf 'Could not find active Sway output: %s\n' "$display" >&2
+  exit 1
+fi
+
+swaymsg "$output_command" >/dev/null
